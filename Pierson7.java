@@ -1,0 +1,26 @@
+public class Pierson7 {
+    public static void main(String[] args) {
+        
+        int count = 0;
+        for (int x = 1; x < Integer.MAX_VALUE; x++) {
+            if (isPrime(x)) {
+                count++;
+            }
+            if (count == 10001) {
+                System.out.println(x);
+                break;
+            }
+        }
+    }
+    public static boolean isPrime(int n) {
+        if (n <= 1) {
+            return false;
+        }
+        for (int i = 2; i <= Math.sqrt(n); i++) {
+            if (n % i == 0) {
+                return false;
+            }
+        }
+        return true;
+    }
+}
